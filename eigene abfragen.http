@@ -1,0 +1,18 @@
+
+###
+POST http://localhost:8080/auth/signin
+Content-Type: application/json
+
+{
+  "username": "popsmoke",
+  "password": "diddyhunter"
+}
+
+> {%
+    client.global.set("auth_token", response.body.accessToken);
+%}
+###
+GET http://localhost:8080/persons
+Authorization: Bearer {{auth_token}}
+###
+GET http://localhost:8080/items/1
